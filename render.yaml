@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: medirag-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-prod.txt
+    startCommand: python -m alembic upgrade head && python scripts/seed_data.py --password "$DEMO_SEED_PASSWORD" && python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        value: sqlite:///./medirag.db
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: LLM_PROVIDER
+        value: none
+      - key: DEMO_SEED_PASSWORD
+        sync: false
