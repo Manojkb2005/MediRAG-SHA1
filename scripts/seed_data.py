@@ -56,6 +56,8 @@ def main() -> None:
                 )
                 db.add(user)
                 db.flush()
+            else:
+                user.password_hash = hash_password(args.password)
             created_users[email] = user
 
         created_patients: dict[str, Patient] = {}
