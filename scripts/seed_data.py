@@ -58,6 +58,7 @@ def main() -> None:
                 db.flush()
             else:
                 user.password_hash = hash_password(args.password)
+                user.is_active = True
             created_users[email] = user
 
         created_patients: dict[str, Patient] = {}
